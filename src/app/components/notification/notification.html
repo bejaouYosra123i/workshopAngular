@@ -1,1 +1,19 @@
-<p>notification works!</p>
+<section class="card" id="notifications">
+  <div class="icon">🔔</div>
+  <div>
+    <h2>Zone de notifications</h2>
+    <p>Vous avez {{ nombreNotifications().length }} nouvelles notifications .</p>
+    <button (click)="show()">
+      {{ btnText }}</button>
+    @if(show()) {
+    
+        @for (item of nombreNotifications(); track item) {
+       
+        <p class="notification">{{ item.message }}</p>
+
+    }
+    }
+
+  </div>
+
+</section>
