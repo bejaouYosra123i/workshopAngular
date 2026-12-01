@@ -2,10 +2,11 @@ import { Component, computed, signal } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../models/conference';
+import { ConferenceDetails } from '../../conference-details/conference-details';
 
 @Component({
   selector: 'app-conference-liste',
-  imports: [FormsModule, UpperCasePipe, DatePipe],
+  imports: [FormsModule, UpperCasePipe, DatePipe, ConferenceDetails],
   templateUrl: './conference.html',
   styleUrl: './conference.css',
 })
@@ -37,6 +38,14 @@ export class ConferenceList {
       this.conferences.update(list =>
         list.map(x => x.id === c.id ? { ...x, nbParticipants: x.nbParticipants + 1 } : x)
       );
+      if (this.selectedConference?.id === c.id) {
+        this.selectedConference = this.conferences().find(x => x.id === c.id);
+      }
     }
+  }
+  today = new Date();
+  selectedConference?: Conference;
+  getconference(conf: Conference) {
+    this.selectedConference = conf;
   }
 }

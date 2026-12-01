@@ -1,0 +1,25 @@
+@if (conference) {
+  <section class="details-card">
+    <div class="head">
+      <div class="icon">🎤</div>
+      <h2>Détail de la conférence</h2>
+    </div>
+
+    <div class="badge">Conférence sélectionnée depuis la liste.</div>
+
+    <div class="info">
+      <p><strong>Titre :</strong> {{ conference.title }}</p>
+      <p><strong>Description :</strong> {{ conference.description }}</p>
+      <p><strong>Lieu :</strong> {{ conference.place }}</p>
+      <p><strong>Date :</strong> {{ conference.date | date: 'yyyy-MM-dd' }}</p>
+      <p><strong>Places disponibles :</strong> {{ availablePlaces }}</p>
+    </div>
+
+    <button
+      class="btn-register"
+      [disabled]="availablePlaces === 0"
+      (click)="onParticipate()">
+      S'inscrire
+    </button>
+  </section>
+}

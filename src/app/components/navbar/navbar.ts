@@ -1,18 +1,19 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
   links = signal([
-    { name: 'Accueil', href: '/home' },
+    { name: 'ConferenceList', href: '/home' },
     { name: 'Profil', href: '/profil' },
-    { name: 'Conférences', href: '/conf' },
+    { name: 'Conferences', href: '/conf' },
     { name: 'Friends', href: '/friends' },
-    { name: 'Admin', href: '/admin' },
+    
     { name: 'Notifications', href: '/notifications' }
   ]);
 }
