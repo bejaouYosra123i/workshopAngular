@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kashy Jam3iya Voice — Prototype FinAll</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-frame">
+      <!-- Top Status Bar -->
+      <div class="status-bar">
+        <span>09:30</span>
+        <span class="status-pill">FinAll Demo • Darija AI</span>
+        <span>100%</span>
+      </div>
+
+      <!-- Kashy Wallet Header -->
+      <header class="app-header">
+        <div class="brand-row">
+          <div class="brand">
+            <div class="logo-mark">K</div>
+            <div>
+              <div class="brand-name">Kashy <span class="brand-tag">Jam3iya</span></div>
+              <div class="user-sub">Bonjour, <strong>Baya</strong> (Artisane)</div>
+            </div>
+          </div>
+          <div class="score-chip" id="headerScoreChip" title="Kashy Inclusion Score">
+            <span class="score-dot"></span>
+            <span>Score: <strong id="headerScoreVal">45</strong>/100</span>
+          </div>
+        </div>
+
+        <div class="wallet-card">
+          <div>
+            <div class="wallet-label">Solde Wallet Kashy</div>
+            <div class="wallet-balance"><span id="walletBalance">500</span> <small>DT</small></div>
+          </div>
+          <div class="wallet-actions">
+            <button class="mini-btn" id="btnSimulateQR" title="Simuler un encaissement QR client (+10 pts)">
+              + Encaisser QR (120 DT)
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content -->
+      <main class="app-content">
+        <!-- SCREEN 1: CRÉATION VOCALE -->
+        <section class="screen active" id="screen-voice">
+          <div class="section-head">
+            <h2>1. Créer ma Jam3iya à la voix</h2>
+            <p>Parlez en darija tunisien. L'assistant prépare votre groupe.</p>
+          </div>
+
+          <div class="voice-box">
+            <button class="mic-btn" id="btnMic" aria-label="Parler en darija">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" x2="12" y1="19" y2="22"/>
+              </svg>
+            </button>
+            <div class="mic-status" id="micStatus">Appuyez sur le micro et parlez</div>
+
+            <button class="fallback-btn" id="btnSimVoice">
+              Simuler la voix de Baya (Plan B démo)
+            </button>
+          </div>
+
+          <div class="transcript-card hidden" id="transcriptCard">
+            <div class="card-label">Ce que Baya a dit :</div>
+            <div class="transcript-text" id="transcriptText"></div>
+          </div>
+
+          <div class="confirm-card hidden" id="confirmCard">
+            <div class="confirm-badge">Résumé détecté par l'IA</div>
+            <div class="confirm-grid">
+              <div class="c-item"><span>Membres</span><strong id="parsedMembers">10</strong></div>
+              <div class="c-item"><span>Cotisation</span><strong id="parsedAmount">100 DT / mois</strong></div>
+              <div class="c-item"><span>Durée</span><strong id="parsedMonths">10 mois</strong></div>
+              <div class="c-item"><span>Cagnotte</span><strong id="parsedTotal">1 000 DT</strong></div>
+            </div>
+            <p class="confirm-ask">« 10 personnes, 100 DT par mois, 10 mois. Tconfirmi ? »</p>
+            <div class="confirm-actions">
+              <button class="btn btn-secondary" id="btnRejectJam3iya">Non, modifier</button>
+              <button class="btn btn-primary" id="btnConfirmJam3iya">Oui, confirmer (Iyé)</button>
+            </div>
+          </div>
+
+          <!-- Optional concept preview pills -->
+          <div class="concept-bar">
+            <button class="concept-pill" id="btnPreviewScam">Aperçu : Alerte Anti-Arnaque Darija</button>
+          </div>
+        </section>
+
+        <!-- SCREEN 2: MA JAM3IYA & COTISATIONS -->
+        <section class="screen" id="screen-jam3iya">
+          <div class="section-head">
+            <h2>2. Ma Jam3iya — Tour & Cotisations</h2>
+            <p id="jam3iyaSubtitle">Créez d'abord votre Jam3iya à l'étape 1, ou utilisez le groupe par défaut.</p>
+          </div>
+
+          <!-- Accord vocal horodaté -->
+          <div class="accord-card">
+            <div class="accord-top">
+              <div>
+                <div class="accord-title">Résumé de l'accord du groupe</div>
+                <div class="accord-meta" id="accordTimestamp">Horodaté • 10 membres ont dit « Nwafe9 »</div>
+              </div>
+              <button class="audio-btn" id="btnPlayAccord">
+                ▶ Réécouter
+              </button>
+            </div>
+            <p class="accord-note">
+              Sécurité : Les scores élevés ou membres parrainés passent en premier. Le parrain est alerté en cas de retard.
+            </p>
+          </div>
+
+          <!-- Action Cotiser -->
+          <div class="cotisation-banner">
+            <div>
+              <div class="cot-title">Échéance Mois 1 : <strong>100 DT</strong></div>
+              <div class="cot-sub">Chaque cotisation à l'heure rapproche Baya d'un crédit.</div>
+            </div>
+            <button class="btn btn-primary" id="btnPayCotisation">Cotiser 100 DT</button>
+          </div>
+
+          <!-- Liste des membres -->
+          <div class="members-header">
+            <span>Ordre des tours (Sécurisé par Score)</span>
+            <button class="link-btn" id="btnSimAllMembers">Simuler paiements groupe</button>
+          </div>
+          <div class="members-list" id="membersList"></div>
+        </section>
+
+        <!-- SCREEN 3: SCORE & CRÉDIT EN DARIJA -->
+        <section class="screen" id="screen-credit">
+          <div class="section-head">
+            <h2>3. Kashy Score & Offre de Crédit</h2>
+            <p>Votre discipline dans le wallet débloque le financement des matières premières.</p>
+          </div>
+
+          <!-- Score Gauge Card -->
+          <div class="score-card">
+            <div class="score-gauge-row">
+              <div>
+                <div class="score-big"><span id="bigScoreVal">45</span><small>/100</small></div>
+                <div class="score-status" id="scoreStatusText">Objectif crédit : 70 points</div>
+              </div>
+              <div class="score-badge" id="scoreTierBadge">En construction</div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="scoreProgressFill" style="width: 45%;"></div>
+              <div class="threshold-mark" style="left: 70%;" title="Seuil crédit: 70"></div>
+            </div>
+            <div class="score-rules">
+              <div class="rule-row"><span>Cotisations Jam3iya à l'heure (Poids fort)</span><strong id="ptsCotisation">+0 pts</strong></div>
+              <div class="rule-row"><span>Ventes QR confirmées (Poids fort)</span><strong id="ptsQR">+0 pts</strong></div>
+              <div class="rule-row"><span>Ventes dictées non confirmées (Poids faible)</span><strong id="ptsVoice">+5 pts</strong></div>
+            </div>
+          </div>
+
+          <!-- Credit Offer Card -->
+          <div class="credit-card locked" id="creditCard">
+            <div class="credit-lock-overlay" id="creditLockMsg">
+              <div class="lock-icon">🔒</div>
+              <strong>Crédit 3 000 DT verrouillé</strong>
+              <p>Atteignez <strong>70/100</strong> en cotisant à votre Jam3iya ou en encaissant par QR pour débloquer l'offre.</p>
+            </div>
+
+            <div class="credit-unlocked-content hidden" id="creditUnlocked">
+              <div class="credit-tag">Offre Microfinance • Matières Premières</div>
+              <h3>Financement Commande : 3 000 DT</h3>
+              <div class="credit-terms">
+                <div><span>Mensualité</span><strong>275 DT / mois</strong></div>
+                <div><span>Durée</span><strong>12 mois</strong></div>
+                <div><span>Coût total</span><strong>3 300 DT</strong></div>
+              </div>
+              <button class="btn btn-audio-darija" id="btnPlayCreditDarija">
+                🔊 Écouter l'explication complète en Darija
+              </button>
+              <button class="btn btn-primary full-width" id="btnAcceptCredit">
+                Accepter l'offre (Validation PIN)
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Darija Audio Subtitle Toast -->
+      <div class="audio-toast hidden" id="audioToast">
+        <div class="audio-toast-head">
+          <span>🎙️ Assistant Vocal Darija</span>
+          <button class="close-toast" id="btnCloseToast">✕</button>
+        </div>
+        <p id="audioToastText"></p>
+      </div>
+
+      <!-- PIN Modal -->
+      <div class="modal-backdrop hidden" id="pinModal">
+        <div class="modal-box">
+          <h3>Confirmation sécurisée Kashy</h3>
+          <p id="pinModalDesc">Entrez votre code PIN à 4 chiffres pour valider le paiement de 100 DT.</p>
+          <input type="password" maxlength="4" inputmode="numeric" id="pinInput" placeholder="PIN (ex: 1234)" value="1234" />
+          <div class="modal-actions">
+            <button class="btn btn-secondary" id="btnCancelPin">Annuler</button>
+            <button class="btn btn-primary" id="btnConfirmPin">Valider</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="screen-voice">
+          <span>🎙️</span>
+          <small>1. Voix</small>
+        </button>
+        <button class="nav-btn" data-target="screen-jam3iya">
+          <span>🤝</span>
+          <small>2. Jam3iya</small>
+        </button>
+        <button class="nav-btn" data-target="screen-credit">
+          <span>📈</span>
+          <small>3. Score & Crédit</small>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
